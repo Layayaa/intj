@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #fafaf9;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: #2c2c2a;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-[0.18em] text-intj-400;
+  }
+  /* 顶部大范围淡紫光晕 + 极细网格，作为整站氛围底 */
+  .aurora {
+    background:
+      radial-gradient(60% 45% at 15% 0%, rgba(127, 119, 221, 0.18) 0%, transparent 60%),
+      radial-gradient(50% 40% at 90% 5%, rgba(55, 138, 221, 0.14) 0%, transparent 55%),
+      radial-gradient(45% 40% at 50% 100%, rgba(174, 169, 236, 0.12) 0%, transparent 60%);
+  }
+  .grid-overlay {
+    background-image:
+      linear-gradient(to right, rgba(38, 33, 92, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(38, 33, 92, 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(75% 60% at 50% 30%, #000 0%, transparent 85%);
+    mask-image: radial-gradient(75% 60% at 50% 30%, #000 0%, transparent 85%);
+  }
+  /* 卡片悬浮质感 */
+  .card-lift {
+    @apply transition duration-300 will-change-transform;
+  }
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -20px rgba(38, 33, 92, 0.35);
+  }
+  .glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .display {
+    @apply font-serif tracking-tight;
+  }
+  .text-gradient {
+    background: linear-gradient(120deg, #26215c 0%, #534ab7 45%, #185fa5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* 进入视口的渐入（首屏直接用 animate-fadeUp） */
+.reveal {
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
